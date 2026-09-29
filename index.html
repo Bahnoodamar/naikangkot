@@ -3,88 +3,299 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Data Rute Angkutan Umum</title>
+  <title>Data Rute - Naik Angkot</title>
 
-  <!-- CSS Bootstrap 5 & DataTables -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
-  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
+  <!-- Google Fonts & Font Awesome Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- DataTables CSS (Dark Theme Integrated) -->
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
 
   <style>
-    body { background-color: #f8f9fa; padding: 20px; font-family: sans-serif; }
-    .card { border-radius: 12px; border: none; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
-    h2 { color: #0d6efd; font-weight: bold; }
+    :root {
+      --bg-color: #121820;
+      --card-bg: #1e2631;
+      --table-header-bg: #323d4d;
+      --border-color: #2e3846;
+      --text-main: #e2e8f0;
+      --text-muted: #94a3b8;
+      --hover-bg: #283342;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      padding: 20px 10px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1100px;
+    }
+
+    .header-title {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .header-title h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .header-title p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .table-container {
+      background-color: var(--card-bg);
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--border-color);
+      overflow-x: auto;
+    }
+
+    /* DataTables Dark Customization */
+    .dataTables_wrapper {
+      color: var(--text-main) !important;
+      font-size: 0.9rem;
+    }
+
+    .dataTables_wrapper .dataTables_length,
+    .dataTables_wrapper .dataTables_filter,
+    .dataTables_wrapper .dataTables_info,
+    .dataTables_wrapper .dataTables_processing,
+    .dataTables_wrapper .dataTables_paginate {
+      color: var(--text-muted) !important;
+      margin-bottom: 15px;
+    }
+
+    .dataTables_wrapper .dataTables_filter input,
+    .dataTables_wrapper .dataTables_length select {
+      background-color: #121820 !important;
+      border: 1px solid var(--border-color) !important;
+      color: #fff !important;
+      padding: 6px 12px;
+      border-radius: 6px;
+      outline: none;
+    }
+
+    .dataTables_wrapper .dataTables_filter input:focus {
+      border-color: #3b82f6 !important;
+    }
+
+    table.dataTable {
+      width: 100% !important;
+      border-collapse: collapse !important;
+      margin-top: 10px !important;
+      margin-bottom: 15px !important;
+      border: 1px solid var(--border-color);
+    }
+
+    table.dataTable thead th {
+      background-color: var(--table-header-bg) !important;
+      color: #ffffff !important;
+      font-weight: 600;
+      border-bottom: 2px solid var(--border-color) !important;
+      padding: 12px 10px !important;
+      text-align: left;
+    }
+
+    table.dataTable tbody td {
+      background-color: var(--card-bg) !important;
+      color: var(--text-main) !important;
+      border-bottom: 1px solid var(--border-color) !important;
+      padding: 12px 10px !important;
+      vertical-align: middle;
+    }
+
+    table.dataTable tbody tr:hover td {
+      background-color: var(--hover-bg) !important;
+    }
+
+    /* Social Icons Styling */
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      text-decoration: none;
+      font-size: 1.1rem;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .social-link:hover {
+      transform: scale(1.15);
+      opacity: 0.9;
+    }
+
+    .social-tiktok { color: #00f2fe; }
+    .social-fb { color: #1877f2; }
+    .social-ig { color: #e1306c; }
+    .social-web { color: #2ea44f; }
+    .social-yt { color: #ff0000; }
+    .social-disabled { color: #4a5568; opacity: 0.5; }
+
+    .text-center { text-align: center; }
+
+    /* Pagination button styling */
+    .dataTables_wrapper .dataTables_paginate .paginate_button {
+      color: var(--text-main) !important;
+      border-radius: 4px !important;
+      border: 1px solid transparent !important;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button.current,
+    .dataTables_wrapper .dataTables_paginate .paginate_button.current:hover {
+      background: #3b82f6 !important;
+      color: #ffffff !important;
+      border: 1px solid #3b82f6 !important;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+      background: var(--table-header-bg) !important;
+      color: #ffffff !important;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .table-container { padding: 10px; }
+      .dataTables_wrapper .dataTables_filter { text-align: left !important; }
+      .dataTables_wrapper .dataTables_filter input { width: 100%; margin-left: 0 !important; margin-top: 5px; }
+    }
   </style>
 </head>
 <body>
 
-  <div class="container my-4">
-    <div class="card p-4">
-      <h2 class="mb-3 text-center">🚌 Data Rute Naik Angkot</h2>
-      <p class="text-muted text-center mb-4">Pencarian data rute real-time bersumber dari Google Sheets</p>
+  <div class="container">
+    <div class="header-title">
+      <h1>🚌 Data Rute Naik Angkot</h1>
+      <p>Pencarian rute dan direktori media sosial angkutan umum</p>
+    </div>
 
-      <div class="table-responsive">
-        <table id="tabelRute" class="table table-striped table-hover w-100">
-          <thead class="table-primary">
-            <tr>
-              <th>Kode</th>
-              <th>Asal</th>
-              <th>Tujuan</th>
-              <th>Lintasan / Keterangan</th>
-            </tr>
-          </thead>
-          <tbody>
-            <!-- Data dari Google Sheets akan diisi di sini -->
-          </tbody>
-        </table>
-      </div>
+    <div class="table-container">
+      <table id="ruteTable" class="display responsive nowrap">
+        <thead>
+          <tr>
+            <th>Lokasi 1</th>
+            <th>Lokasi 2</th>
+            <th class="text-center">Tiktok</th>
+            <th class="text-center">FB</th>
+            <th class="text-center">IG</th>
+            <th class="text-center">Web</th>
+            <th class="text-center">YT</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Data dinamis diproses via JS -->
+        </tbody>
+      </table>
     </div>
   </div>
 
-  <!-- JS jQuery, Bootstrap, & DataTables -->
+  <!-- jQuery & DataTables JS -->
   <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
-  <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
 
   <script>
-    // GANTI DENGAN SPREADSHEET ID & NAMA TAB SHEET ANDA
-    const SPREADSHEET_ID = '2PACX-1vQWLuWxW0SfhsJ_dQ7vw3PkEk4TeFf0aRJfMt24h6bHQKicJhvKf7bFgAC37inT7zkxDRTDFRm03rFH';
-    const SHEET_NAME = 'datarute'; // atau nama tab sheet Anda
+    // URL CSV Google Sheet Pubhtml Anda
+    const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQWLuWxW0SfhsJ_dQ7vw3PkEk4TeFf0aRJfMt24h6bHQKicJhvKf7bFgAC37inT7zkxDRTDFRm03rFH/pub?output=csv';
 
-    const API_URL = `https://opensheet.elk.sh/${SPREADSHEET_ID}/${SHEET_NAME}`;
+    // Parser CSV Sederhana
+    function parseCSV(text) {
+      const lines = text.split('\n');
+      const result = [];
+      
+      for (let i = 1; i < lines.length; i++) {
+        if (!lines[i].trim()) continue;
+        
+        // Memisah baris CSV bertanda koma (dengan menangani tanda kutip)
+        const row = [];
+        let insideQuotes = false;
+        let entry = '';
+        
+        for (let char of lines[i]) {
+          if (char === '"' || char === "'") {
+            insideQuotes = !insideQuotes;
+          } else if (char === ',' && !insideQuotes) {
+            row.push(entry.trim());
+            entry = '';
+          } else {
+            entry += char;
+          }
+        }
+        row.push(entry.trim());
+        result.push(row);
+      }
+      return result;
+    }
+
+    // Helper untuk membuat ikon media sosial
+    function createSocialIcon(url, iconClass, colorClass) {
+      if (url && url !== '-' && url.startsWith('http')) {
+        return `<a href="${url}" target="_blank" class="social-link ${colorClass}"><i class="${iconClass}"></i></a>`;
+      }
+      return `<span class="social-disabled">-</span>`;
+    }
 
     $(document).ready(function() {
-      // Ambil data dari Google Sheets API (OpenSheet)
-      fetch(API_URL)
-        .then(response => response.json())
-        .then(data => {
-          // Format data untuk DataTables
-          const tableData = data.map(row => [
-            row['Kode'] || '-',
-            row['Asal'] || '-',
-            row['Tujuan'] || '-',
-            row['Rute'] || '-'
-          ]);
+      fetch(CSV_URL)
+        .then(response => response.text())
+        .then(csvText => {
+          const rawData = parseCSV(csvText);
 
-          // Inisialisasi DataTables
-          $('#tabelRute').DataTable({
-            data: tableData,
+          // Format baris ke struktur tabel tampilan
+          const formattedData = rawData.map(row => {
+            const lokasi1 = row[0] || '-';
+            const lokasi2 = row[1] || '-';
+            const tiktok  = createSocialIcon(row[2], 'fa-brands fa-tiktok', 'social-tiktok');
+            const fb      = createSocialIcon(row[3], 'fa-brands fa-facebook', 'social-fb');
+            const ig      = createSocialIcon(row[4], 'fa-brands fa-instagram', 'social-ig');
+            const web     = createSocialIcon(row[5], 'fa-solid fa-globe', 'social-web');
+            const yt      = createSocialIcon(row[6], 'fa-brands fa-youtube', 'social-yt');
+
+            return [lokasi1, lokasi2, tiktok, fb, ig, web, yt];
+          });
+
+          // Render DataTable
+          $('#ruteTable').DataTable({
+            data: formattedData,
             pageLength: 10,
+            columnDefs: [
+              { className: "text-center", targets: [2, 3, 4, 5, 6] }
+            ],
             language: {
               search: "Cari Rute / Wilayah:",
-              lengthMenu: "Tampilkan _MENU_ data per halaman",
-              info: "Menampilkan _START_ sampai _END_ dari _TOTAL_ rute",
+              lengthMenu: "Tampilkan _MENU_ rute",
+              info: "Menampilkan _START_ - _END_ dari _TOTAL_ rute",
               zeroRecords: "Rute tidak ditemukan",
               paginate: {
-                previous: "Sebelumnya",
-                next: "Selanjutnya"
+                previous: "‹",
+                next: "›"
               }
             }
           });
         })
         .catch(error => {
           console.error('Gagal mengambil data:', error);
-          alert('Gagal memuat data rute dari Google Sheets.');
         });
     });
   </script>
