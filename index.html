@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cari Rute Angkutan Umum Surabaya & Jawa Timur | naik.angkot</title>
+  <meta name="description" content="Kumpulan rute naik angkutan umum (Suroboyo Bus, Wirawiri, Trans Jatim, angkot) di Surabaya, Sidoarjo, Gresik dan sekitarnya. Cari dari mana ke mana, lalu tonton videonya.">
+  <meta name="theme-color" content="#0f141b">
+  <link rel="canonical" href="https://bahnoodamar.github.io/naikangkot/">
+
+  <!-- Pratinjau saat link dibagikan (WhatsApp, IG, Facebook, X) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="naik.angkot">
+  <meta property="og:title" content="Cari Rute Angkutan Umum | naik.angkot">
+  <meta property="og:description" content="Mau ke mana naik angkutan umum? Cari rutenya, tonton videonya.">
+  <meta property="og:url" content="https://bahnoodamar.github.io/naikangkot/">
+  <meta property="og:image" content="https://bahnoodamar.github.io/naikangkot/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0f141b;
+      --card: #171e27;
+      --card-2: #1d2631;
+      --border: #273242;
+      --text: #e8edf3;
+      --muted: #9aa8b9;
+      --teal: #4fd1c5;
+      --lime: #e4f04a;
+      --tiktok: #25f4ee;
+      --ig: #f0457a;
+      --fb: #3b8bff;
+      --web: #3fbf6a;
+      --yt: #ff3b3b;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+    a { color: inherit; }
+    .wrap { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    svg.ic { width: 1em; height: 1em; fill: currentColor; flex: none; }
+
+    /* ---------- Header ---------- */
+    header { padding: 28px 0 8px; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand img { width: 52px; height: 52px; border-radius: 50%; background: #fff; }
+    .brand b { display: block; font-size: 1.05rem; font-weight: 800; }
+    .brand span { display: block; font-size: .82rem; color: var(--muted); }
+    .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .follow { display: flex; gap: 8px; }
+    .follow a {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 14px; min-height: 44px; border-radius: 999px;
+      background: var(--card-2); border: 1px solid var(--border);
+      text-decoration: none; font-size: .88rem; font-weight: 600;
+      transition: border-color .15s, transform .15s;
+    }
+    .follow a:hover { border-color: var(--teal); transform: translateY(-1px); }
+    .follow a .ic { font-size: 1.05rem; }
+    .hero { padding: 26px 0 18px; }
+    .hero h1 { font-size: clamp(1.6rem, 4.5vw, 2.3rem); font-weight: 800; line-height: 1.15; letter-spacing: -.01em; }
+    .hero h1 em { font-style: normal; color: var(--lime); }
+    .hero p { color: var(--muted); margin-top: 8px; max-width: 620px; }
+
+    /* ---------- Pencarian ---------- */
+    .search {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 14px; display: grid; gap: 10px;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: end;
+    }
+    .field label { display: block; font-size: .78rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin: 0 0 6px 2px; }
+    .input { position: relative; }
+    .input input {
+      width: 100%; min-height: 48px; padding: 12px 40px 12px 14px;
+      background: var(--bg); color: var(--text); font: inherit; font-size: 1rem;
+      border: 1px solid var(--border); border-radius: 10px; outline: none;
+    }
+    .input input::placeholder { color: #6b7a8d; }
+    .input input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(79, 209, 197, .18); }
+    .clear {
+      position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+      width: 34px; height: 34px; border: 0; border-radius: 8px; background: transparent;
+      color: var(--muted); cursor: pointer; display: none; align-items: center; justify-content: center;
+    }
+    .clear.show { display: inline-flex; }
+    .clear:hover { color: var(--text); background: var(--card-2); }
+    .swap {
+      width: 48px; height: 48px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--card-2); color: var(--teal); cursor: pointer; font-size: 1.05rem;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .swap:hover { border-color: var(--teal); }
+    .hint { grid-column: 1 / -1; font-size: .82rem; color: var(--muted); }
+
+    /* ---------- Toolbar ---------- */
+    .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin: 18px 0 10px; }
+    .count { color: var(--muted); font-size: .9rem; }
+    .count b { color: var(--text); }
+    .sort { display: flex; align-items: center; gap: 8px; font-size: .88rem; color: var(--muted); }
+    .sort select {
+      min-height: 40px; padding: 8px 12px; border-radius: 10px; font: inherit; font-size: .9rem;
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+    }
+
+    /* ---------- Daftar rute ---------- */
+    .list { display: grid; gap: 10px; }
+    .route {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 14px 16px; display: grid; gap: 4px 14px;
+      grid-template-columns: 52px 1fr 22px 1fr auto;
+      grid-template-areas: "no dari arrow ke links";
+      align-items: center;
+      transition: border-color .15s, background .15s;
+    }
+    .route:hover { border-color: #36465b; background: var(--card-2); }
+    .no { grid-area: no; font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .place { min-width: 0; }
+    .place small { display: none; font-size: .7rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+    .place div { font-weight: 600; overflow-wrap: anywhere; }
+    .dari { grid-area: dari; }
+    .ke { grid-area: ke; }
+    .arrow { grid-area: arrow; color: var(--teal); display: flex; justify-content: center; }
+    .tags { display: inline-flex; gap: 6px; margin-left: 6px; vertical-align: middle; }
+    .tag { font-size: .7rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+    .tag.part { background: rgba(228, 240, 74, .14); color: var(--lime); }
+    .tag.soon { background: rgba(154, 168, 185, .14); color: var(--muted); }
+    .links { display: flex; gap: 6px; justify-content: flex-end; }
+    .route .links { grid-area: links; width: 244px; } /* lebar tetap = 5 ikon, supaya kolom lurus */
+    .soc {
+      width: 44px; height: 44px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center;
+      background: var(--bg); border: 1px solid var(--border); font-size: 1.15rem; text-decoration: none;
+      transition: transform .15s, border-color .15s;
+    }
+    .soc:hover, .soc:focus-visible { transform: translateY(-2px); border-color: currentColor; outline: none; }
+    .soc.tiktok { color: var(--tiktok); }
+    .soc.ig { color: var(--ig); }
+    .soc.fb { color: var(--fb); }
+    .soc.web { color: var(--web); }
+    .soc.yt { color: var(--yt); }
+    .route.is-soon { opacity: .72; }
+    .route.is-soon .links { color: var(--muted); font-size: .82rem; }
+
+    mark { background: rgba(228, 240, 74, .25); color: inherit; border-radius: 3px; padding: 0 1px; }
+
+    .more { display: flex; justify-content: center; margin: 18px 0 0; }
+    .btn {
+      min-height: 46px; padding: 12px 22px; border-radius: 999px; cursor: pointer;
+      background: var(--card-2); color: var(--text); border: 1px solid var(--border);
+      font: inherit; font-weight: 700;
+    }
+    .btn:hover { border-color: var(--teal); }
+
+    .state { text-align: center; padding: 40px 16px; color: var(--muted); background: var(--card); border: 1px dashed var(--border); border-radius: var(--radius); }
+    .state b { display: block; color: var(--text); margin-bottom: 4px; font-size: 1.05rem; }
+    .state.error b { color: #ff8a8a; }
+    .skeleton { height: 74px; border-radius: var(--radius); background: linear-gradient(90deg, var(--card) 0%, var(--card-2) 50%, var(--card) 100%); background-size: 200% 100%; animation: shimmer 1.2s infinite; }
+    @keyframes shimmer { to { background-position: -200% 0; } }
+
+    /* ---------- Tips ---------- */
+    .section-title { font-size: 1.15rem; font-weight: 800; margin: 36px 0 12px; }
+    .tips { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+    .tip { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; }
+    .tip div { font-weight: 600; }
+    .tip .links { justify-content: flex-start; }
+
+    /* ---------- Footer ---------- */
+    footer { margin-top: 44px; padding: 26px 0 40px; border-top: 1px solid var(--border); color: var(--muted); font-size: .88rem; }
+    footer .row { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; }
+    footer .tagline { color: var(--teal); font-weight: 700; }
+    footer .tagline i { font-weight: 400; }
+
+    /* ---------- HP ---------- */
+    @media (max-width: 760px) {
+      header { padding-top: 18px; }
+      .follow a span { display: none; }
+      .follow a { padding: 10px 12px; }
+      .search { grid-template-columns: 1fr 48px; grid-template-areas: "a swap" "b swap" "h h"; }
+      .search .f-dari { grid-area: a; }
+      .search .f-ke { grid-area: b; }
+      .search .swap { grid-area: swap; align-self: center; height: 100%; max-height: 120px; }
+      .search .hint { grid-area: h; }
+      .route {
+        grid-template-columns: 22px 1fr;
+        grid-template-areas: "no no" "dot1 dari" "arrow ke" "links links";
+        gap: 6px 10px; padding: 14px;
+      }
+      .route::before { content: ""; grid-area: dot1; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--teal); justify-self: center; }
+      .arrow { transform: rotate(90deg); }
+      .place small { display: block; }
+      .links { justify-content: flex-start; flex-wrap: wrap; }
+      .route .links { width: auto; margin-top: 6px; }
+      .soc { width: 46px; height: 46px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="top">
+        <a class="brand" href="./" aria-label="naik.angkot beranda">
+          <img src="logo.png" alt="" width="52" height="52">
+          <div><b>naik.angkot</b><span>jawab pertanyaan rute</span></div>
+        </a>
+        <nav class="follow" aria-label="Akun media sosial naik.angkot" id="follow"></nav>
+      </div>
+      <div class="hero">
+        <h1>Mau ke mana <em>naik angkutan umum?</em></h1>
+        <p>Cari rute dari satu tempat ke tempat lain, lalu tonton videonya. Bus kota, Wirawiri, Trans Jatim, sampai angkot.</p>
+      </div>
+    </header>
+
+    <main>
+      <form class="search" id="search" role="search" onsubmit="return false">
+        <div class="field f-dari">
+          <label for="q-dari">Dari</label>
+          <div class="input">
+            <input id="q-dari" type="search" autocomplete="off" enterkeyhint="search" placeholder="contoh: Bandara Juanda">
+            <button type="button" class="clear" data-for="q-dari" aria-label="Hapus isian Dari"></button>
+          </div>
+        </div>
+        <button type="button" class="swap" id="swap" aria-label="Tukar Dari dan Tujuan" title="Tukar arah"></button>
+        <div class="field f-ke">
+          <label for="q-ke">Tujuan</label>
+          <div class="input">
+            <input id="q-ke" type="search" autocomplete="off" enterkeyhint="search" placeholder="contoh: terminal, kampus, mall…">
+            <button type="button" class="clear" data-for="q-ke" aria-label="Hapus isian Tujuan"></button>
+          </div>
+        </div>
+        <p class="hint">Cukup isi salah satu. Rute arah sebaliknya ikut ditampilkan.</p>
+      </form>
+
+      <div class="toolbar">
+        <p class="count" id="count" aria-live="polite">Memuat rute…</p>
+        <label class="sort">Urutkan
+          <select id="sort">
+            <option value="new">Terbaru</option>
+            <option value="old">Terlama</option>
+            <option value="dari">Dari (A–Z)</option>
+            <option value="ke">Tujuan (A–Z)</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="list" id="list" aria-busy="true">
+        <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+      </div>
+      <div class="more" id="more" hidden><button class="btn" type="button" id="more-btn">Tampilkan lebih banyak</button></div>
+
+      <section id="tips-section" hidden>
+        <h2 class="section-title">Tips &amp; info</h2>
+        <div class="tips" id="tips"></div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="row">
+        <p class="tagline">tanya gratis, <i>yang traktir kopi diprioritaskan :)</i></p>
+        <p id="updated">Data diambil langsung dari spreadsheet naik.angkot.</p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // ================== KONFIGURASI ==================
+    // Spreadsheet (A Nomor | B Lokasi 1 | C Lokasi 2 | D Tiktok | E IG | F FB | G Web | H YT)
+    // Syarat: dibagikan "Siapa saja yang memiliki link - Pelihat".
+    const SHEET_ID  = '11xphDHsryz9qL6YKEX4vl00cU-j2i3emt4RhMZd7AAY';
+    const SHEET_GID = '0';
+    const CSV_URLS = [
+      `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&gid=${SHEET_GID}`,
+      `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${SHEET_GID}`,
+      'https://docs.google.com/spreadsheets/d/e/2PACX-1vQWLuWxW0SfhsJ_dQ7vw3PkEk4TeFf0aRJfMt24h6bHQKicJhvKf7bFgAC37inT7zkxDRTDFRm03rFH/pub?output=csv'
+    ];
+
+    // Akun naik.angkot di header. Hapus/ubah baris sesuai akun yang dipakai.
+    const AKUN = [
+      { key: 'tiktok', nama: 'TikTok',    url: 'https://www.tiktok.com/@naik.angkot' },
+      { key: 'ig',     nama: 'Instagram', url: 'https://www.instagram.com/naik.angkot' }
+    ];
+
+    // Kolom dicari berdasarkan JUDUL; angka fallback = indeks kolom (A=0, B=1, ...)
+    const KOLOM = {
+      nomor:   { judul: ['nomor', 'no', 'no.'],          fallback: 0 },
+      lokasi1: { judul: ['lokasi 1', 'lokasi1', 'dari'], fallback: 1 },
+      lokasi2: { judul: ['lokasi 2', 'lokasi2', 'tujuan', 'ke'], fallback: 2 },
+      tiktok:  { judul: ['tiktok', 'tik tok'],           fallback: 3 },
+      ig:      { judul: ['ig', 'instagram'],             fallback: 4 },
+      fb:      { judul: ['fb', 'facebook'],              fallback: 5 },
+      web:     { judul: ['web', 'website'],              fallback: 6 },
+      yt:      { judul: ['yt', 'youtube'],               fallback: 7 }
+    };
+
+    // Urutan ikon = urutan kolom di spreadsheet
+    const PLATFORM = [
+      { key: 'tiktok', nama: 'TikTok' },
+      { key: 'ig',     nama: 'Instagram' },
+      { key: 'fb',     nama: 'Facebook' },
+      { key: 'web',    nama: 'Website' },
+      { key: 'yt',     nama: 'YouTube' }
+    ];
+
+    const PER_PAGE = 20;
+
+    // Ikon: Font Awesome Free (CC BY 4.0), disalin sebagai SVG inline
+    const ICON = {
+      tiktok: ['0 0 448 512', 'M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z'],
+      ig: ['0 0 448 512', 'M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z'],
+      fb: ['0 0 512 512', 'M504 256C504 119 393 8 256 8S8 119 8 256c0 123.78 90.69 226.38 209.25 245V327.69h-63V256h63v-54.64c0-62.15 37-96.48 93.67-96.48 27.14 0 55.52 4.84 55.52 4.84v61h-31.28c-30.8 0-40.41 19.12-40.41 38.73V256h68.78l-11 71.69h-57.78V501C413.31 482.38 504 379.78 504 256z'],
+      yt: ['0 0 576 512', 'M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z'],
+      web: ['0 0 512 512', 'M352 256c0 22.2-1.2 43.6-3.3 64H163.3c-2.2-20.4-3.3-41.8-3.3-64s1.2-43.6 3.3-64H348.7c2.2 20.4 3.3 41.8 3.3 64zm28.8-64H503.9c5.3 20.5 8.1 41.9 8.1 64s-2.8 43.5-8.1 64H380.8c2.1-20.6 3.2-42 3.2-64s-1.1-43.4-3.2-64zm112.6-32H376.7c-10-63.9-29.8-117.4-55.3-151.6c78.3 20.7 142 77.5 171.9 151.6zm-149.1 0H167.7c6.1-36.4 15.5-68.6 27-94.7c10.5-23.6 22.2-40.7 33.5-51.5C239.4 3.2 248.7 0 256 0s16.6 3.2 27.8 13.8c11.3 10.8 23 27.9 33.5 51.5c11.6 26 20.9 58.2 27 94.7zm-209 0H18.6C48.6 85.9 112.2 29.1 190.6 8.4C165.1 42.6 145.3 96.1 135.3 160zM8.1 192H131.2c-2.1 20.6-3.2 42-3.2 64s1.1 43.4 3.2 64H8.1C2.8 299.5 0 278.1 0 256s2.8-43.5 8.1-64zM194.7 446.6c-11.6-26-20.9-58.2-27-94.6H344.3c-6.1 36.4-15.5 68.6-27 94.6c-10.5 23.6-22.2 40.7-33.5 51.5C272.6 508.8 263.3 512 256 512s-16.6-3.2-27.8-13.8c-11.3-10.8-23-27.9-33.5-51.5zM135.3 352c10 63.9 29.8 117.4 55.3 151.6C112.2 482.9 48.6 426.1 18.6 352H135.3zm358.1 0c-30 74.1-93.6 130.9-171.9 151.6c25.5-34.2 45.2-87.7 55.3-151.6H493.4z'],
+      arrow: ['0 0 448 512', 'M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z'],
+      swap: ['0 0 512 512', 'M32 96l320 0V32c0-12.9 7.8-24.6 19.8-29.6s25.7-2.2 34.9 6.9l96 96c6 6 9.4 14.1 9.4 22.6s-3.4 16.6-9.4 22.6l-96 96c-9.2 9.2-22.9 11.9-34.9 6.9s-19.8-16.6-19.8-29.6V160L32 160c-17.7 0-32-14.3-32-32s14.3-32 32-32zM480 352c17.7 0 32 14.3 32 32s-14.3 32-32 32H160v64c0 12.9-7.8 24.6-19.8 29.6s-25.7 2.2-34.9-6.9l-96-96c-6-6-9.4-14.1-9.4-22.6s3.4-16.6 9.4-22.6l96-96c9.2-9.2 22.9-11.9 34.9-6.9s19.8 16.6 19.8 29.6l0 64H480z'],
+      x: ['0 0 384 512', 'M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z']
+    };
+    const svg = k => `<svg class="ic" viewBox="${ICON[k][0]}" aria-hidden="true" focusable="false"><path d="${ICON[k][1]}"/></svg>`;
+
+    // ================== UTILITAS ==================
+    function parseCSV(text) {
+      const rows = []; let row = [], field = '', q = false;
+      text = text.replace(/^﻿/, '');
+      for (let i = 0; i < text.length; i++) {
+        const c = text[i];
+        if (q) {
+          if (c === '"') { if (text[i + 1] === '"') { field += '"'; i++; } else q = false; }
+          else field += c;
+        } else if (c === '"') q = true;
+        else if (c === ',') { row.push(field); field = ''; }
+        else if (c === '\n' || c === '\r') {
+          if (c === '\r' && text[i + 1] === '\n') i++;
+          row.push(field); rows.push(row); row = []; field = '';
+        } else field += c;
+      }
+      if (field !== '' || row.length) { row.push(field); rows.push(row); }
+      return rows.map(r => r.map(v => v.trim()));
+    }
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    // Normalisasi untuk cari & urut: huruf kecil, tanpa aksen, tanda baca jadi spasi ("Alun-Alun" = "alun alun")
+    const norm = s => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    const kosong = v => !v || /^[-–—\s]*$/.test(v);
+    const isUrl = v => /^https?:\/\//i.test((v || '').trim());
+    const collator = new Intl.Collator('id', { sensitivity: 'base', numeric: true });
+
+    function highlight(text, terms) {
+      let html = esc(text);
+      const t = terms.filter(Boolean);
+      if (!t.length) return html;
+      // Sorot per kata dari isian pencarian
+      const words = [...new Set(t.join(' ').split(' ').filter(w => w.length >= 2))].sort((a, b) => b.length - a.length);
+      if (!words.length) return html;
+      const re = new RegExp('(' + words.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'gi');
+      return html.replace(/(<[^>]*>)|([^<]+)/g, (m, tag, txt) => tag || txt.replace(re, '<mark>$1</mark>'));
+    }
+
+    function linksHTML(item, konteks) {
+      return PLATFORM.filter(p => item.links[p.key]).map(p =>
+        `<a class="soc ${p.key}" href="${esc(item.links[p.key])}" target="_blank" rel="noopener noreferrer" ` +
+        `aria-label="Buka di ${p.nama}: ${esc(konteks)}" title="${p.nama}">${svg(p.key)}</a>`
+      ).join('');
+    }
+
+    async function ambilCSV() {
+      let lastErr;
+      for (const url of CSV_URLS) {
+        try {
+          const res = await fetch(url, { cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const text = await res.text();
+          if (/^\s*<(!doctype|html)/i.test(text)) throw new Error('Bukan CSV (spreadsheet belum publik?)');
+          return text;
+        } catch (e) { lastErr = e; console.warn('Gagal dari', url, e); }
+      }
+      throw lastErr;
+    }
+
+    // ================== DATA ==================
+    function olahData(rows) {
+      const header = rows.shift() || [];
+      const h = header.map(x => (x || '').toLowerCase().replace(/\s+/g, ' ').trim());
+      const k = {};
+      for (const [key, cfg] of Object.entries(KOLOM)) {
+        const i = h.findIndex(x => cfg.judul.includes(x));
+        k[key] = i !== -1 ? i : cfg.fallback;
+      }
+      // Kalau header tidak punya kolom Nomor (format lama), geser fallback
+      if (!h.some(x => KOLOM.nomor.judul.includes(x))) k.nomor = -1;
+
+      const routes = [], tips = [];
+      rows.forEach((r, i) => {
+        const get = key => (k[key] >= 0 ? r[k[key]] : '') || '';
+        const dari = get('lokasi1'), ke = get('lokasi2');
+        if (kosong(dari) && kosong(ke)) return;
+        const links = {};
+        PLATFORM.forEach(p => { const v = get(p.key); if (isUrl(v)) links[p.key] = v.trim(); });
+        const no = parseInt(get('nomor'), 10);
+        const item = {
+          no: isNaN(no) ? i + 1 : no,
+          dari: kosong(dari) ? '' : dari,
+          ke: kosong(ke) ? '' : ke,
+          links,
+          adaLink: Object.keys(links).length > 0
+        };
+        item.nDari = norm(item.dari); item.nKe = norm(item.ke);
+        // Baris tanpa tujuan = tips/info, bukan rute
+        (item.dari && item.ke ? routes : tips).push(item);
+      });
+
+      // Rute sama (dari+tujuan sama) yang muncul lebih dari sekali → Bag. 1, Bag. 2, ...
+      const grup = {};
+      routes.forEach(r => (grup[r.nDari + '|' + r.nKe] ||= []).push(r));
+      Object.values(grup).forEach(g => {
+        if (g.length < 2) return;
+        g.sort((a, b) => a.no - b.no).forEach((r, i) => { r.bagian = i + 1; r.totalBagian = g.length; });
+      });
+      return { routes, tips };
+    }
+
+    // ================== TAMPILAN ==================
+    const $ = id => document.getElementById(id);
+    const el = { dari: $('q-dari'), ke: $('q-ke'), sort: $('sort'), list: $('list'), count: $('count'), more: $('more'), moreBtn: $('more-btn') };
+    let DATA = { routes: [], tips: [] }, shown = PER_PAGE;
+
+    function cocok(r, qd, qk) {
+      const has = (hay, q) => q.split(' ').every(w => hay.includes(w));
+      const all = r.nDari + ' ' + r.nKe;
+      if (qd && qk) return (has(r.nDari, qd) && has(r.nKe, qk)) || (has(r.nDari, qk) && has(r.nKe, qd));
+      const q = qd || qk;
+      return !q || has(all, q);
+    }
+
+    function urutkan(list) {
+      const s = el.sort.value;
+      const by = {
+        new: (a, b) => b.no - a.no,
+        old: (a, b) => a.no - b.no,
+        dari: (a, b) => collator.compare(a.dari, b.dari) || collator.compare(a.ke, b.ke) || a.no - b.no,
+        ke: (a, b) => collator.compare(a.ke, b.ke) || collator.compare(a.dari, b.dari) || a.no - b.no
+      }[s];
+      // Rute yang belum ada videonya selalu di bawah
+      return list.sort((a, b) => (b.adaLink - a.adaLink) || by(a, b));
+    }
+
+    function render() {
+      const qd = norm(el.dari.value), qk = norm(el.ke.value);
+      const hasil = urutkan(DATA.routes.filter(r => cocok(r, qd, qk)));
+      const terms = [qd, qk];
+      el.list.setAttribute('aria-busy', 'false');
+
+      if (!hasil.length) {
+        el.list.innerHTML = `<div class="state"><b>Rute belum ada</b>Coba kata lain, atau isi salah satu kolom saja.<br>Belum ketemu? Tanyakan lewat DM, nanti dibuatkan videonya.</div>`;
+      } else {
+        el.list.innerHTML = hasil.slice(0, shown).map(r => {
+          const konteks = `${r.dari} ke ${r.ke}`;
+          const tags = (r.bagian ? `<span class="tag part">Bag. ${r.bagian}/${r.totalBagian}</span>` : '');
+          return `<article class="route${r.adaLink ? '' : ' is-soon'}">
+            <span class="no">#${r.no}</span>
+            <div class="place dari"><small>Dari</small><div>${highlight(r.dari, terms)}</div></div>
+            <span class="arrow" aria-hidden="true">${svg('arrow')}</span>
+            <div class="place ke"><small>Tujuan</small><div>${highlight(r.ke, terms)}${tags ? `<span class="tags">${tags}</span>` : ''}</div></div>
+            <div class="links">${r.adaLink ? linksHTML(r, konteks) : '<span class="tag soon">Segera tayang</span>'}</div>
+          </article>`;
+        }).join('');
+      }
+
+      const total = DATA.routes.length;
+      el.count.innerHTML = (qd || qk)
+        ? `<b>${hasil.length}</b> rute cocok dari ${total}`
+        : `<b>${total}</b> rute tersedia`;
+      el.more.hidden = hasil.length <= shown;
+
+      // Simpan pencarian di URL supaya bisa dibagikan: ?dari=...&ke=...
+      const p = new URLSearchParams();
+      if (el.dari.value.trim()) p.set('dari', el.dari.value.trim());
+      if (el.ke.value.trim()) p.set('ke', el.ke.value.trim());
+      if (el.sort.value !== 'new') p.set('urut', el.sort.value);
+      history.replaceState(null, '', p.toString() ? '?' + p : location.pathname);
+
+      document.querySelectorAll('.clear').forEach(b => b.classList.toggle('show', !!$(b.dataset.for).value));
+    }
+
+    function renderTips() {
+      if (!DATA.tips.length) return;
+      $('tips').innerHTML = DATA.tips.sort((a, b) => b.no - a.no).map(t =>
+        `<article class="tip"><div>${esc(t.dari || t.ke)}</div><div class="links">${t.adaLink ? linksHTML(t, t.dari || t.ke) : '<span class="tag soon">Segera tayang</span>'}</div></article>`
+      ).join('');
+      $('tips-section').hidden = false;
+    }
+
+    function renderFollow() {
+      $('follow').innerHTML = AKUN.map(a =>
+        `<a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer" aria-label="Ikuti naik.angkot di ${a.nama}" style="color:var(--${a.key})">${svg(a.key)}<span style="color:var(--text)">${a.nama}</span></a>`
+      ).join('');
+    }
+
+    // ================== EVENT ==================
+    let t;
+    const onInput = () => { clearTimeout(t); t = setTimeout(() => { shown = PER_PAGE; render(); }, 120); };
+    el.dari.addEventListener('input', onInput);
+    el.ke.addEventListener('input', onInput);
+    el.sort.addEventListener('change', () => { shown = PER_PAGE; render(); });
+    el.moreBtn.addEventListener('click', () => { shown += PER_PAGE; render(); });
+    $('swap').innerHTML = svg('swap');
+    $('swap').addEventListener('click', () => { [el.dari.value, el.ke.value] = [el.ke.value, el.dari.value]; render(); });
+    document.querySelectorAll('.clear').forEach(b => {
+      b.innerHTML = svg('x');
+      b.addEventListener('click', () => { const i = $(b.dataset.for); i.value = ''; i.focus(); shown = PER_PAGE; render(); });
+    });
+
+    // ================== MULAI ==================
+    (async function () {
+      renderFollow();
+      const p = new URLSearchParams(location.search);
+      el.dari.value = p.get('dari') || '';
+      el.ke.value = p.get('ke') || '';
+      if (['new', 'old', 'dari', 'ke'].includes(p.get('urut'))) el.sort.value = p.get('urut');
+      try {
+        DATA = olahData(parseCSV(await ambilCSV()));
+        render();
+        renderTips();
+      } catch (e) {
+        console.error('Gagal mengambil data:', e);
+        el.list.setAttribute('aria-busy', 'false');
+        el.count.textContent = '';
+        el.list.innerHTML = `<div class="state error"><b>Data gagal dimuat</b>Periksa koneksi internet lalu muat ulang halaman.</div>`;
+      }
+    })();
+  </script>
+</body>
+</html>
